@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="viewport" content="width=device-width, viewport-fit=cover, user-scalable=no, initial-scale=1.0">
 		<title>万界附魔铺</title>
 		<style>
 html, body, #canvas {
@@ -93,7 +93,25 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <style>body {background:#160f11} canvas {touch-action:none}</style>
-	<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="万界附魔铺"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#160f11"><link rel="manifest" href="manifest.webmanifest"><style>
+	<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#24161b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="万界附魔铺">
+<style>
+html,body { overflow:hidden; overscroll-behavior:none; background:#24161b; }
+#canvas { position:fixed; touch-action:none; -webkit-user-select:none; user-select:none; }
+#status-splash { width:min(38vh,230px); height:auto; }
+#viewport-note {
+ position:fixed; left:50%; top:max(8px,env(safe-area-inset-top)); transform:translateX(-50%);
+ padding:10px 18px; width:max-content; max-width:76vw; border:1px solid #e4ad6e; border-radius:9px;
+ background:#24161bf5; color:#ffebc0; font:16px/1.5 sans-serif; text-align:center; pointer-events:none;
+}
+#safe { position:fixed; visibility:hidden; padding:env(safe-area-inset-top) env(safe-area-inset-right)
+ env(safe-area-inset-bottom) env(safe-area-inset-left); pointer-events:none; }
+</style>
+<style>
 html, body { background: #0b161a; overscroll-behavior: none; }
 #status {
   visibility: visible;
@@ -122,11 +140,62 @@ html, body { background: #0b161a; overscroll-behavior: none; }
 			Your browser does not support JavaScript.
 		</noscript>
 
-		<div id="status" role="status" aria-live="polite"><div class="volume">V0.1 · 最小试玩</div><div class="book">万界附魔铺</div><div class="bar"><div id="loaded"></div></div><div id="message">正在准备开店…</div><button id="retry" hidden type="button">重新载入</button></div>
+		<div id="status" role="status" aria-live="polite"><div class="volume">V0.2 · 七日开张</div><div class="book">万界附魔铺</div><div class="bar"><div id="loaded"></div></div><div id="message">正在准备开店…</div><button id="retry" hidden type="button">重新载入</button></div>
+
+		<div id="safe"></div><div id="viewport-note" role="status" hidden></div>
+<script>
+(() => {
+ const canvas = document.getElementById('canvas'), view = window.visualViewport;
+ const note = document.getElementById('viewport-note'), safe = document.getElementById('safe');
+ let timer;
+ function hint(message) {
+   clearTimeout(timer);
+   note.hidden = false;
+   note.textContent = message;
+   timer = setTimeout(() => { note.hidden = true; }, 4200);
+ }
+ function fit() {
+   const w = Math.round(view?.width || innerWidth), h = Math.round(view?.height || innerHeight);
+   if (!(w > 0 && h > 0)) return;
+   const style = getComputedStyle(safe);
+   window.shopInsets = ['Left','Top','Right','Bottom'].map((key,i) =>
+     (parseFloat(style['padding'+key]) || 0) / (i%2 ? h : w));
+   const dpr = Math.min(window.devicePixelRatio || 1, 2);
+   canvas.style.width = w+'px';
+   canvas.style.height = h+'px';
+   canvas.style.left = (view?.offsetLeft || 0)+'px';
+   canvas.style.top = (view?.offsetTop || 0)+'px';
+   if (canvas.width !== Math.round(w*dpr)) canvas.width = Math.round(w*dpr);
+   if (canvas.height !== Math.round(h*dpr)) canvas.height = Math.round(h*dpr);
+   if (h > w) hint('横过手机，可以看清柜台和来客');
+   else if (note.textContent.startsWith('横过')) note.hidden = true;
+ }
+ const retry = () => { requestAnimationFrame(fit); setTimeout(fit,260); };
+ for (const name of ['resize','orientationchange','pageshow']) window.addEventListener(name,retry);
+ for (const name of ['resize','scroll']) view?.addEventListener(name,retry);
+ for (const name of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(name,retry);
+ const unavailable = () => hint('浏览器未能全屏。iPhone 可在 Safari 分享菜单中选择“添加到主屏幕”。');
+ for (const name of ['fullscreenerror','webkitfullscreenerror']) document.addEventListener(name,unavailable);
+ window.shopFullscreen = async () => {
+   const d = document, e = d.documentElement;
+   try {
+     if (d.fullscreenElement || d.webkitFullscreenElement) {
+       await (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+     } else if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+       hint('已在主屏幕独立模式运行');
+     } else if ((e.requestFullscreen && d.fullscreenEnabled !== false) || e.webkitRequestFullscreen) {
+       await (e.requestFullscreen || e.webkitRequestFullscreen).call(e);
+       setTimeout(() => { if (!d.fullscreenElement && !d.webkitFullscreenElement) unavailable(); },600);
+     } else unavailable();
+   } catch (_) { unavailable(); }
+ };
+ fit();
+})();
+</script>
 <script src="index.js?v=c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"></script><script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12399244,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17292372,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-const ENGINE_FILES = {"chunks":[["b3a1f4e12a269e10df118e69d07e22185ce45e43ad4853004e6a039fa0b08f4a",524288],["4e1763070b6cb1268259509efbe59539570b1ad96127b13970e69559a3736c8b",524288],["0033c9049c70e0356cff2194c541470c2c81ff432bbc966823042942a349f5c9",524288],["2649a837a35c77221e7c56c7b250675672e4dd2bc8d1a76d01146ba27350be42",524288],["ca98afc9096eaefb9d8c5c08c43ce9015175fb9d77e7166cda001fc9e54bbb59",524288],["2da6d1a5f17bad7d835e919dc23adb7e60967370617e939706daf772e23a84f2",524288],["0a22a209eebdb80628a179eb3edfa79e10a821839abfe51537af16e58a7b0579",524288],["80f2907a039ffffc0ce10f32a2023a5b5f36f4fbdc0c78a4c63f5a2591a5cc2c",524288],["07d428fd9fe944a698f2aa666337239179f0bbed9f68c61677a1a77cc27efe36",524288],["5d64b621aedd1bb829fc59ae3416fcea1857b24d44e4e63d71f11cabe1c77b15",524288],["d32b4cd3a2a61cb4b81cbf77b61a3daf9956aa259f23ae4e4b32cc5b2ec67782",524288],["da110e99f483973cfc26eb12c76b3855d073d4a0e512d4cc611bfdb2dfb1d376",524288],["0fa7638e37aedc58656bac90137a38d13e7a9f48c1456c0ce6e542cb37ac1b22",524288],["07c7d4c2c559ef5d49164ae92e9866d5da34af2cf09b117435396f0b00931333",524288],["72707d97366a2f34039adea692a0ff67300800443dafe2e95839972e2ab6eb3a",524288],["4bf0bb98442caa74b232509706a6d9eaa5067aaba43ce870a1fe3b95072009bb",524288],["f4ab1ffeb7466900bd2b4657d6d77f874723c81ebc7aa9cd09084e621c2c21dc",524288],["b16072e0cb4b43232f8666ee93ddeffad9b9363f835c4cc66fabd20721dfd07f",524288],["1c52eee2b5c8519902e6c1acc9c7eec50299b94f0da868ccbded308a39ed5980",82678]],"bytes":32012415,"packedBytes":9519862,"sha256":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","packHash":"1827403865e0bf4f8d5bb654abda6bcac8010e2d5a7703024e7936ec9b21db91"};
+const ENGINE_FILES = {"chunks":[["b3a1f4e12a269e10df118e69d07e22185ce45e43ad4853004e6a039fa0b08f4a",524288],["4e1763070b6cb1268259509efbe59539570b1ad96127b13970e69559a3736c8b",524288],["0033c9049c70e0356cff2194c541470c2c81ff432bbc966823042942a349f5c9",524288],["2649a837a35c77221e7c56c7b250675672e4dd2bc8d1a76d01146ba27350be42",524288],["ca98afc9096eaefb9d8c5c08c43ce9015175fb9d77e7166cda001fc9e54bbb59",524288],["2da6d1a5f17bad7d835e919dc23adb7e60967370617e939706daf772e23a84f2",524288],["0a22a209eebdb80628a179eb3edfa79e10a821839abfe51537af16e58a7b0579",524288],["80f2907a039ffffc0ce10f32a2023a5b5f36f4fbdc0c78a4c63f5a2591a5cc2c",524288],["07d428fd9fe944a698f2aa666337239179f0bbed9f68c61677a1a77cc27efe36",524288],["5d64b621aedd1bb829fc59ae3416fcea1857b24d44e4e63d71f11cabe1c77b15",524288],["d32b4cd3a2a61cb4b81cbf77b61a3daf9956aa259f23ae4e4b32cc5b2ec67782",524288],["da110e99f483973cfc26eb12c76b3855d073d4a0e512d4cc611bfdb2dfb1d376",524288],["0fa7638e37aedc58656bac90137a38d13e7a9f48c1456c0ce6e542cb37ac1b22",524288],["07c7d4c2c559ef5d49164ae92e9866d5da34af2cf09b117435396f0b00931333",524288],["72707d97366a2f34039adea692a0ff67300800443dafe2e95839972e2ab6eb3a",524288],["4bf0bb98442caa74b232509706a6d9eaa5067aaba43ce870a1fe3b95072009bb",524288],["f4ab1ffeb7466900bd2b4657d6d77f874723c81ebc7aa9cd09084e621c2c21dc",524288],["b16072e0cb4b43232f8666ee93ddeffad9b9363f835c4cc66fabd20721dfd07f",524288],["1c52eee2b5c8519902e6c1acc9c7eec50299b94f0da868ccbded308a39ed5980",82678]],"bytes":32012415,"packedBytes":9519862,"sha256":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","packHash":"6763629555d4a84e78e7b48fd4d15762452a73027306174c6d5f071e9735ba13"};
 // This file is inlined by package_web.py after Godot's generated config.
 (() => {
     "use strict";
