@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<title>万界附魔铺</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #140d0a;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<style>body {background:#160f11} canvas {touch-action:none}</style>
+	<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="万界附魔铺"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#160f11"><link rel="manifest" href="manifest.webmanifest"><style>
+html, body { background: #0b161a; overscroll-behavior: none; }
+#status {
+  visibility: visible;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: radial-gradient(ellipse at 50% 105%, #1d3638, #0b161a 75%);
+  color: #efdfc0;
+  font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+}
+.volume { color: #c69e69; font-size: 14px; letter-spacing: .2em; }
+.book { font-size: clamp(30px, 6.4vmin, 60px); margin: 16px 0 32px; letter-spacing: .25em; text-indent: .25em; }
+.bar { width: min(70vw, 320px); background: #394340; }
+#loaded { width: 0; height: 2px; background: #e9c58e; transition: width .2s; }
+#message { margin: 18px 24px 0; color: #c7c9ba; text-align: center; font: 15px/1.6 sans-serif; }
+#retry { font-size: 16px; line-height: 1.5; font-family: inherit; margin-top: 16px; padding: 12px 24px; background: #722e22; border: 1px solid #c69e69; color: #fff4d9; }
+@media (max-height: 300px) { .book { margin: 0 0 8px; } }
+
+#status{visibility:visible}
+</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status" role="status" aria-live="polite"><div class="volume">V0.1 · 最小试玩</div><div class="book">万界附魔铺</div><div class="bar"><div id="loaded"></div></div><div id="message">正在准备开店…</div><button id="retry" hidden type="button">重新载入</button></div>
+<script src="index.js?v=c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"></script><script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12399244,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const ENGINE_FILES = {"chunks":[["b3a1f4e12a269e10df118e69d07e22185ce45e43ad4853004e6a039fa0b08f4a",524288],["4e1763070b6cb1268259509efbe59539570b1ad96127b13970e69559a3736c8b",524288],["0033c9049c70e0356cff2194c541470c2c81ff432bbc966823042942a349f5c9",524288],["2649a837a35c77221e7c56c7b250675672e4dd2bc8d1a76d01146ba27350be42",524288],["ca98afc9096eaefb9d8c5c08c43ce9015175fb9d77e7166cda001fc9e54bbb59",524288],["2da6d1a5f17bad7d835e919dc23adb7e60967370617e939706daf772e23a84f2",524288],["0a22a209eebdb80628a179eb3edfa79e10a821839abfe51537af16e58a7b0579",524288],["80f2907a039ffffc0ce10f32a2023a5b5f36f4fbdc0c78a4c63f5a2591a5cc2c",524288],["07d428fd9fe944a698f2aa666337239179f0bbed9f68c61677a1a77cc27efe36",524288],["5d64b621aedd1bb829fc59ae3416fcea1857b24d44e4e63d71f11cabe1c77b15",524288],["d32b4cd3a2a61cb4b81cbf77b61a3daf9956aa259f23ae4e4b32cc5b2ec67782",524288],["da110e99f483973cfc26eb12c76b3855d073d4a0e512d4cc611bfdb2dfb1d376",524288],["0fa7638e37aedc58656bac90137a38d13e7a9f48c1456c0ce6e542cb37ac1b22",524288],["07c7d4c2c559ef5d49164ae92e9866d5da34af2cf09b117435396f0b00931333",524288],["72707d97366a2f34039adea692a0ff67300800443dafe2e95839972e2ab6eb3a",524288],["4bf0bb98442caa74b232509706a6d9eaa5067aaba43ce870a1fe3b95072009bb",524288],["f4ab1ffeb7466900bd2b4657d6d77f874723c81ebc7aa9cd09084e621c2c21dc",524288],["b16072e0cb4b43232f8666ee93ddeffad9b9363f835c4cc66fabd20721dfd07f",524288],["1c52eee2b5c8519902e6c1acc9c7eec50299b94f0da868ccbded308a39ed5980",82678]],"bytes":32012415,"packedBytes":9519862,"sha256":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","packHash":"1827403865e0bf4f8d5bb654abda6bcac8010e2d5a7703024e7936ec9b21db91"};
+// This file is inlined by package_web.py after Godot's generated config.
+(() => {
+    "use strict";
+    const message = document.getElementById("message");
+    const bar = document.getElementById("loaded");
+    const retry = document.getElementById("retry");
+    const files = ENGINE_FILES;
+    const packSize = GODOT_CONFIG.fileSizes["index.pck"];
+    const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+    let loaded = 0;
+
+    async function download(url, size, sha) {
+        for (let attempt = 0; attempt < 3; ++attempt) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 30000);
+            try {
+                const response = await fetch(url, {
+                    signal: controller.signal,
+                    cache: attempt ? "reload" : "force-cache",
+                });
+                if (!response.ok) throw Error(url + " HTTP " + response.status);
+                const data = await response.arrayBuffer();
+                if (data.byteLength !== size) throw Error("Size mismatch: " + url);
+                // SubtleCrypto requires a secure context. On plain LAN HTTP, gzip
+                // still verifies its CRC and length during decompression.
+                if (window.crypto && crypto.subtle) {
+                    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+                    const hex = Array.from(hash, n => n.toString(16).padStart(2, "0")).join("");
+                    if (hex !== sha) throw Error("SHA-256 mismatch: " + url);
+                }
+                loaded += size;
+                bar.style.width = (90 * loaded / (files.packedBytes + packSize)) + "%";
+                return data;
+            } catch (error) {
+                if (attempt === 2) throw error;
+                message.textContent = "网络不稳，正在重新读取…";
+                await delay(500 * (attempt + 1));
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+    }
+
+    async function compressedEngine() {
+        const pieces = [];
+        let index = 0;
+        async function worker() {
+            while (index < files.chunks.length) {
+                const i = index++;
+                const [sha, size] = files.chunks[i];
+                pieces[i] = await download("engine-" + sha + ".bin", size, sha);
+            }
+        }
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        return new Blob(pieces);
+    }
+
+    async function inflate(blob) {
+        if (window.DecompressionStream && blob.stream) {
+            const stream = blob.stream().pipeThrough(new DecompressionStream("gzip"));
+            return new Response(stream).arrayBuffer();
+        }
+        // Legacy WebViews and Safari without native gzip stream support.
+        await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "engine-pako-2.1.0.min.js";
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+        return window.pako.ungzip(new Uint8Array(await new Response(blob).arrayBuffer()));
+    }
+
+    function loadEngine(wasm) {
+        // Engine.load in Godot 4.8 calls fetch synchronously for the .wasm file.
+        // Supply that one response without editing the official loader. Restore
+        // fetch in the same call stack, before yielding or running game code.
+        const original = window.fetch;
+        try {
+            window.fetch = (url, options) => {
+                if (url !== "index.wasm") return original.call(window, url, options);
+                return Promise.resolve(new Response(wasm, {headers: {"Content-Type": "application/wasm"}}));
+            };
+            return Engine.load("index", files.bytes);
+        } finally {
+            window.fetch = original;
+        }
+    }
+
+    async function boot() {
+        if (location.protocol === "file:") throw Error("请通过 HTTP 或 HTTPS 打开游戏。");
+        if (!window.Engine) throw Error("引擎脚本加载失败，请检查网络。");
+        const missing = Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED});
+        if (missing.length) throw Error("请使用支持 WebGL 2 与 WebAssembly 的浏览器。");
+        message.textContent = "正在下载游戏…";
+        const [archive, pack] = await Promise.all([
+            compressedEngine(),
+            download("index.pck?v=" + files.packHash, packSize, files.packHash),
+        ]);
+        message.textContent = "正在解压游戏…";
+        const wasm = await inflate(archive);
+        if (wasm.byteLength !== files.bytes) throw Error("引擎文件不完整。");
+        message.textContent = "正在启动游戏…";
+        bar.style.width = "95%";
+        const engine = new Engine(GODOT_CONFIG);
+        await loadEngine(wasm);
+        await engine.preloadFile(pack, "index.pck");
+        await engine.start({args: ["--main-pack", "index.pck"].concat(GODOT_CONFIG.args)});
+        document.getElementById("status").remove();
+    }
+
+    function failed(error) {
+        console.error(error);
+        const text = error && error.message;
+        message.textContent = text && /[\u4e00-\u9fff]/.test(text) ? text : "载入失败，请检查网络或更换浏览器后重试。";
+        retry.hidden = false;
+        retry.onclick = () => location.reload();
+    }
+    const watchdog = setTimeout(() => failed(Error("载入时间较长，可以继续等待或重新载入。")), 90000);
+    boot().catch(failed).finally(() => clearTimeout(watchdog));
+})();
+
+</script></body></html>
