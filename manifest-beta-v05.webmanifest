@@ -1,0 +1,19 @@
+{
+  "name": "万界附魔铺 · V0.5 Beta 测试版",
+  "short_name": "万界附魔铺 Beta",
+  "lang": "zh-CN",
+  "start_url": "./beta-v05.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#24161b",
+  "theme_color": "#24161b",
+  "icons": [
+    {
+      "src": "index.apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./beta-v05.html"
+}
